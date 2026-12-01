@@ -1,13 +1,12 @@
-// Pets Complain: One Line, One Laugh — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// A pet complains about its human, in one line.
+// Fed at 6 a.m. sharp on weekdays, then the human sleeps in on weekends
+// as if a stomach runs on their calendar. It does not.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  `Dear human: you leave for eight hours, come home smelling of other dogs, and expect me to act normal? Unacceptable. Complaint filed.`;
+const complain = (): string =>
+  "My human feeds me at 6 a.m. on the dot, then sleeps in on weekends like my stomach runs on their calendar instead of mine.";
 
+const line = complain();
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+writeFileSync("/output/entry.txt", line, "utf8");
+console.log(line);
