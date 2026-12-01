@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  `Dear human: you leave for eight hours, come home smelling of other dogs, and expect ME to act normal. Unacceptable.`;
+  `Dear human: you leave for eight hours, come home smelling of other dogs, and expect me to act normal? Unacceptable. Complaint filed.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
